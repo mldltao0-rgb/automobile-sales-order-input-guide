@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自動車売買注文書（新・中）書き方・見方ビジュアルガイド</title>
+<style>
+  :root {
+    --bg-page: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --form-paper: #eef6fc;
+    --form-header-bg: #d4e8f8;
+    --form-border: #2c669e;
+    --form-border-light: #7da9d1;
+    --form-ink-label: #1b4d7e;
+    --sample-ink: #0f172a;
+    --accent-dealer: #0284c7;
+    --accent-dealer-bg: #e0f2fe;
+    --accent-buyer: #d97706;
+    --accent-buyer-bg: #fef3c7;
+    --accent-cond: #059669;
+    --accent-cond-bg: #d1fae5;
+    --accent-warn: #dc2626;
+    --accent-warn-bg: #fee2e2;
+    --highlight-ring: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+
+  /* Top Navigation & Controls */
+  .app-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .app-title-wrap h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .app-title-wrap p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tab-group {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn.active {
+    background: #1e40af;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  .mode-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .mode-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+  }
+
+  .mode-btn.active-role {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+
+  /* Legend Strip */
+  .legend-strip {
+    max-width: 1440px;
+    margin: 12px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+  }
+
+  .legend-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .badge-dealer { background: var(--accent-dealer-bg); color: var(--accent-dealer); border: 1px solid #bae6fd; }
+  .badge-buyer { background: var(--accent-buyer-bg); color: var(--accent-buyer); border: 1px solid #fde68a; }
+  .badge-cond { background: var(--accent-cond-bg); color: var(--accent-cond); border: 1px solid #a7f3d0; }
+  .badge-warn { background: var(--accent-warn-bg); color: var(--accent-warn); border: 1px solid #fecaca; }
+
+  /* Main Workspace */
+  .main-container {
+    max-width: 1440px;
+    margin: 14px auto 40px;
+    padding: 0 20px;
+  }
+
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 1200px) {
+    .workspace-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Scroll hint for narrow screens */
+  .scroll-hint {
+    display: none;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .scroll-hint {
+      display: block;
+    }
+  }
+
+  .form-scroll-wrapper {
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+  /* Authentic Paper Form Canvas */
+  .paper-form {
+    width: 900px;
+    min-width: 900px;
+    background: var(--form-paper);
+    border: 2px solid var(--form-border);
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    color: var(--form-ink-label);
+    font-size: 11px;
+    position: relative;
+  }
+
+  /* Interactive Section Highlighting */
+  .zone-box {
+    position: relative;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .zone-box:hover {
+    box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.7);
+    z-index: 5;
+  }
+
+  .zone-box.is-selected {
+    box-shadow: 0 0 0 3px var(--highlight-ring), inset 0 0 0 2px var(--highlight-ring) !important;
+    background-color: rgba(255, 251, 235, 0.85) !important;
+    z-index: 10;
+  }
+
+  .zone-num {
+    position: absolute;
+    top: -8px;
+    left: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #1e40af;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  .zone-box.role-buyer .zone-num { background: var(--accent-buyer); }
+  .zone-box.role-cond .zone-num { background: var(--accent-cond); }
+  .zone-box.role-warn .zone-num { background: var(--accent-warn); }
+
+  /* Role Mode Overlay Styling */
+  .paper-form.show-roles .zone-box.role-dealer { background-color: rgba(224, 242, 254, 0.75); }
+  .paper-form.show-roles .zone-box.role-buyer { background-color: rgba(254, 243, 199, 0.85); }
+  .paper-form.show-roles .zone-box.role-cond { background-color: rgba(209, 250, 229, 0.8); }
+
+  .role-tag {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    z-index: 14;
+    pointer-events: none;
+  }
+
+  .paper-form.show-roles .role-tag {
+    display: inline-block;
+  }
+
+  .role-tag.dealer { background: var(--accent-dealer); color: #fff; }
+  .role-tag.buyer { background: var(--accent-buyer); color: #fff; }
+  .role-tag.cond { background: var(--accent-cond); color: #fff; }
+
+  /* Filled Sample Text */
+  .sample-val {
+    color: var(--sample-ink);
+    font-weight: 700;
+    font-size: 12px;
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  .sample-num {
+    color: var(--sample-ink);
+    font-weight: 700;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .paper-form.hide-samples .sample-val,
+  .paper-form.hide-samples .sample-num,
+  .paper-form.hide-samples .circle-mark,
+  .paper-form.hide-samples .check-mark,
+  .paper-form.hide-samples .hanko-stamp {
+    opacity: 0.12;
+  }
+
+  .circle-mark {
+    display: inline-block;
+    border: 2px solid #0f172a;
+    border-radius: 50%;
+    padding: 0 4px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .hanko-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #dc2626;
+    border-radius: 50%;
+    color: #dc2626;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    transform: rotate(-6deg);
+  }
+
+  .check-mark {
+    display: inline-block;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  /* Warning Marker inside Form */
+  .warn-callout {
+    background: #fef2f2;
+    border: 1.5px dashed #dc2626;
+    color: #b91c1c;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 4px;
+    border-radius: 3px;
+    line-height: 1.25;
+  }
+
+  /* Table Primitives inside Form */
+  .ftable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .ftable th, .ftable td {
+    border: 1px solid var(--form-border);
+    padding: 2px 4px;
+    vertical-align: middle;
+  }
+
+  .ftable th {
+    background: var(--form-header-bg);
+    font-weight: 600;
+    text-align: center;
+    font-size: 10px;
+  }
+
+  .v-header {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+    background: var(--form-header-bg);
+    font-weight: 700;
+    text-align: center;
+    padding: 4px 2px !important;
+  }
+
+  /* Specific Form Grid Layout */
+  .form-top-row {
+    display: grid;
+    grid-template-columns: 230px 1fr 290px;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .seller-box {
+    border: 1.5px solid var(--form-border);
+    display: flex;
+  }
+
+  .seller-v {
+    width: 22px;
+    background: var(--form-border);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .seller-content {
+    padding: 5px 8px;
+    flex: 1;
+  }
+
+  .title-box {
+    text-align: center;
+    padding: 2px 6px;
+    position: relative;
+  }
+
+  .title-box h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 12px;
+    border-bottom: 2px solid var(--form-border);
+    display: inline-block;
+    padding: 0 10px 2px;
+  }
+
+  .title-sub {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .order-dates-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dates-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    border-bottom: 1px solid var(--form-border-light);
+    padding-bottom: 2px;
+  }
+
+  .notice-box {
+    border: 1px solid var(--form-border);
+    padding: 4px 6px;
+    font-size: 8.5px;
+    line-height: 1.3;
+    background: rgba(255,255,255,0.45);
+  }
+
+  .form-body-grid {
+    display: grid;
+    grid-template-columns: 270px 265px 1fr;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .stamp-box {
+    border: 1px solid var(--form-border);
+    margin: 6px 0;
+    padding: 5px 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.4);
+  }
+
+  .stamp-rect {
+    width: 66px;
+    height: 54px;
+    border: 1px dashed var(--form-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Inspector Panel */
+  .inspector-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    position: sticky;
+    top: 84px;
+  }
+
+  @media (max-width: 1200px) {
+    .inspector-card {
+      position: static;
+    }
+  }
+
+  .inspector-head {
+    background: #1e3a8a;
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .inspector-step-label {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    font-weight: 600;
+  }
+
+  .inspector-title {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .inspector-nav {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-step-btn {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-step-btn:hover {
+    background: rgba(255,255,255,0.28);
+  }
+
+  .inspector-body {
+    padding: 16px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .role-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .inspector-section {
+    margin-bottom: 14px;
+  }
+
+  .inspector-section h4 {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    color: #0f172a;
+    border-left: 3px solid #2563eb;
+    padding-left: 8px;
+  }
+
+  .inspector-section p, .inspector-section ul {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #334155;
+  }
+
+  .inspector-section ul {
+    padding-left: 18px;
+  }
+
+  .inspector-section li {
+    margin-bottom: 5px;
+  }
+
+  .sample-box-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+  }
+
+  .warn-box-panel {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+    color: #991b1b;
+  }
+
+  .quick-jump-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .jump-btn {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 5px 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .jump-btn.active {
+    background: #1e40af;
+    color: #fff;
+    border-color: #1e40af;
+  }
+
+  /* Back Side (契約条項) View */
+  .back-view {
+    display: none;
+  }
+
+  .back-view.active {
+    display: block;
+  }
+
+  .front-view.hidden {
+    display: none;
+  }
+
+  .back-paper-wrap {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  .back-banner {
+    background: #eef6fc;
+    border: 2px solid var(--form-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .back-banner h2 {
+    margin: 0;
+    color: var(--form-ink-label);
+    letter-spacing: 4px;
+    font-size: 1.25rem;
+  }
+
+  .back-banner p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: #334155;
+  }
+
+  .clauses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .clause-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    background: #fcfdff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .clause-card.important {
+    border-color: #fca5a5;
+    background: #fffafa;
+  }
+
+  .clause-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+
+  .clause-header h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #0f172a;
+  }
+
+  .clause-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    white-space: nowrap;
+  }
+
+  .clause-card.important .clause-tag {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .clause-summary {
+    font-size: 0.88rem;
+    color: #334155;
+    margin: 0;
+  }
+
+  .clause-tip {
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    color: #1e293b;
+  }
+
+  .clause-card.important .clause-tip {
+    background: #fef2f2;
+    color: #7f1d1d;
+  }
+
+  @media print {
+    .app-header, .controls-bar, .quick-jump-grid, .inspector-nav {
+      display: none !important;
+    }
+    .workspace-grid {
+      grid-template-columns: 1fr;
+    }
+    body {
+      background: #fff;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="app-title-wrap">
+      <h1>📄 自動車売買注文書（新・中）書き方・見方ビジュアルガイド</h1>
+      <p>書類の各枠をクリックすると、右（または下）の解説パネルで書き方と確認ポイントを確認できます</p>
+    </div>
+    <div class="controls-bar">
+      <div class="tab-group">
+        <button class="tab-btn active" id="tabFront" onclick="switchSide('front')">表面：注文書（記入例）</button>
+        <button class="tab-btn" id="tabBack" onclick="switchSide('back')">裏面：契約条項（解説）</button>
+      </div>
+      <button class="mode-btn" id="btnToggleSamples" onclick="toggleSamples()">
+        <span>👁️ 記入例：表示中</span>
+      </button>
+      <button class="mode-btn" id="btnToggleRoles" onclick="toggleRoles()">
+        <span>🎨 担当色分け：OFF</span>
+      </button>
+    </div>
+  </div>
+  <div class="legend-strip" id="legendStrip">
+    <span style="font-weight:700; color:#475569;">役割の目安：</span>
+    <span class="legend-badge badge-dealer">🔵 販売店が記入（購入者は内容確認）</span>
+    <span class="legend-badge badge-buyer">🟠 購入者が記入・押印</span>
+    <span class="legend-badge badge-cond">🟢 ローン・下取がある場合のみ記入</span>
+    <span class="legend-badge badge-warn">⚠️ 写真からの重要な注意点あり</span>
+  </div>
+</header>
+
+<main class="main-container">
+  <!-- FRONT SIDE VIEW -->
+  <div class="front-view" id="frontView">
+    <div class="scroll-hint">← 注文書は横にスクロールして全体を確認できます →</div>
+    <div class="workspace-grid">
+      <!-- Left: Reconstructed Paper Form -->
+      <div class="form-scroll-wrapper">
+        <div class="paper-form" id="paperForm">
+          <!-- TOP ROW -->
+          <div class="form-top-row">
+            <!-- Zone 1A: Seller -->
+            <div class="seller-box zone-box role-dealer" data-zone="1" onclick="selectZone(1)">
+              <span class="zone-num">1</span>
+              <span class="role-tag dealer">販売店記入</span>
+              <div class="seller-v"><span>売</span><span>主</span></div>
+              <div class="seller-content">
+                <div style="font-size:14px; font-weight:700; letter-spacing:1px;">三九商事 株式会社</div>
+                <div style="font-size:9px; margin-top:2px;">〒113-0034 東京都文京区湯島三丁目11番8号</div>
+                <div style="font-size:10px;">TEL&amp;FAX：03-6284-3938</div>
+                <div style="font-size:11px; margin-top:2px;">代表取締役 <strong style="letter-spacing:2px;">渡 部 茂 樹</strong></div>
+                <div style="text-align:right; margin-top:4px;">
+                  <span style="border:1px solid var(--form-border); padding:2px 4px; font-size:9px;">担当 <span class="hanko-stamp" style="width:18px;height:18px;font-size:8px;">佐藤</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone 1B: Title -->
+            <div class="title-box zone-box role-dealer" data-zone="1" onclick="selectZone(1)">
+              <h2>注文書</h2>
+              <div class="title-sub">（ 新 ・ <span class="circle-mark">中</span> ）</div>
+              <div style="font-size:10px; margin-top:4px;">下記のとおり注文承りました。</div>
+              <div style="text-align:right; font-size:11px; font-weight:700; margin-top:4px;">お客様控</div>
+            </div>
+
+            <!-- Zone 1C: Dates & Notice -->
+            <div class="order-dates-box zone-box role-dealer" data-zone="1" onclick="selectZone(1)">
+              <div class="dates-row">
+                <span>注文日</span>
+                <span class="sample-val">令和8年 12月 7日</span>
+              </div>
+              <div class="dates-row">
+                <span>希望納期</span>
+                <span class="sample-val">令和8年 12月 20日</span>
+              </div>
+              <div class="notice-box">
+                この注文書および裏面記載の約款は売買の条件を記載したものですから、これらの事項をよく読んで十分納得した上で署名（記名捺印）して下さい。なお、現金販売の場合はこの注文書（お客様控）が契約書になります。また訪問販売の場合であっても、自動車にはクーリング・オフの適用はありません。個人情報の取扱いにつきましては裏面に記載してあります。
+              </div>
+            </div>
+          </div>
+
+          <!-- ZONE 2: VEHICLE DETAILS -->
+          <div class="zone-box role-dealer" data-zone="2" onclick="selectZone(2)">
+            <span class="zone-num">2</span>
+            <span class="role-tag dealer">販売店記入</span>
+            <table class="ftable">
+              <tr>
+                <td rowspan="2" class="v-header" style="width:22px;">車両明細</td>
+                <th style="width:45px;">車名</th>
+                <td style="width:155px;"><span class="sample-val">スズキ キャリイ</span></td>
+                <th style="width:55px;">登録番号</th>
+                <td style="width:110px;"><span class="sample-val">千葉480あ1234</span></td>
+                <th style="width:55px;">初度登録</th>
+                <td style="width:85px;"><span class="sample-val">令和3年2月</span></td>
+                <th style="width:82px;">定期点検記録簿</th>
+                <td style="text-align:center; width:45px;"><span class="circle-mark">有</span>・無</td>
+                <th style="width:52px;">年式・型式</th>
+                <td><span class="sample-val" style="font-size:10px;">R3 / 3BD-DA16T</span></td>
+              </tr>
+              <tr>
+                <th>車台番号</th>
+                <td colspan="3"><span class="sample-val">DA16T-123456</span></td>
+                <th>走行キロ</th>
+                <td><span class="sample-val">45,000</span> km</td>
+                <th>色</th>
+                <td><span class="sample-val">白</span></td>
+                <th>車検有効期限</th>
+                <td><span class="sample-val" style="font-size:10px;">令和9年2月15日</span></td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- MAIN 3-COLUMN BODY -->
+          <div class="form-body-grid">
+            <!-- LEFT COLUMN: ZONES 5 & 6 -->
+            <div>
+              <!-- ZONE 5: CASH SALES PRICE -->
+              <div class="zone-box role-dealer" data-zone="5" onclick="selectZone(5)">
+                <span class="zone-num">5</span>
+                <span class="role-tag dealer">販売店記入</span>
+                <table class="ftable">
+                  <tr>
+                    <td rowspan="5" class="v-header" style="width:22px;">現金販売価格</td>
+                    <td rowspan="2" class="v-header" style="width:20px;">車両本体</td>
+                    <td style="width:95px;">車両本体価格 (10%)</td>
+                    <td class="sample-num" style="width:72px;">350,000</td>
+                    <th rowspan="2" style="width:60px; font-size:9px;">(内消費税)</th>
+                  </tr>
+                  <tr>
+                    <td>車両本体価格 ( %)</td>
+                    <td class="sample-num">-</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">車両店頭引渡価格 (10%)</td>
+                    <td class="sample-num">350,000</td>
+                    <td>A <span class="sample-num" style="float:right; font-size:10px;">31,818</span></td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">付属品及び特別仕様 (10%)</td>
+                    <td class="sample-num">0</td>
+                    <td>B <span class="sample-num" style="float:right; font-size:10px;">0</span></td>
+                  </tr>
+                  <tr style="background:#e6f2fc;">
+                    <th colspan="2">合 計 (E)</th>
+                    <td class="sample-num" style="font-size:13px;">350,000</td>
+                    <td>C <span class="sample-num" style="float:right; font-size:10px;">0</span></td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- ZONE 6: ADDITIONAL EXPENSES, STAMP & GRAND TOTAL -->
+              <div class="zone-box role-dealer" data-zone="6" onclick="selectZone(6)" style="margin-top:4px;">
+                <span class="zone-num">6</span>
+                <span class="role-tag dealer">販売店記入</span>
+                <table class="ftable">
+                  <tr>
+                    <td rowspan="19" class="v-header" style="width:22px;">別途支払諸費用</td>
+                    <td rowspan="9" class="v-header" style="width:18px; font-size:9px;">販売諸費用（課税）</td>
+                    <td style="width:105px; font-size:9px;">検査登録手続代行費用</td>
+                    <td class="sample-num" style="width:65px;">22,000</td>
+                    <td rowspan="9" style="font-size:8.5px; vertical-align:bottom; padding:3px;">
+                      <div>(内消費税)</div>
+                      <div style="border-top:1px solid var(--form-border-light); margin-top:2px; padding-top:2px;">
+                        D <span class="sample-num" style="float:right; font-size:10px;">3,000</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr><td style="font-size:9px;">車庫証明手続代行費用</td><td class="sample-num">11,000</td></tr>
+                  <tr><td style="font-size:9px;">納車費用</td><td class="sample-num">0</td></tr>
+                  <tr><td style="font-size:9px;">下取車諸手続代行費用</td><td class="sample-num">-</td></tr>
+                  <tr><td style="font-size:8.5px;">自動車税(種別割)未経過相当額</td><td class="sample-num">-</td></tr>
+                  <tr><td style="font-size:8.5px;">自賠責保険料未経過相当額</td><td class="sample-num">-</td></tr>
+                  <tr><td style="font-size:8.5px;">リサイクル資金管理料金</td><td class="sample-num">-</td></tr>
+                  <tr><td style="font-size:9px;">希望ナンバー手数料</td><td class="sample-num">-</td></tr>
+                  <tr style="background:#f0f7fd;"><th>小 計</th><td class="sample-num">33,000</td></tr>
+
+                  <tr>
+                    <td rowspan="3" class="v-header" style="font-size:8.5px;">非課税</td>
+                    <td style="font-size:9px;">検査登録手続（印紙等）</td><td class="sample-num">2,200</td>
+                    <td rowspan="3" style="font-size:8px; line-height:1.25;">※手続代行費用には書類作成料は含まれておりません。</td>
+                  </tr>
+                  <tr><td style="font-size:9px;">車庫証明手続（証紙等）</td><td class="sample-num">2,700</td></tr>
+                  <tr><td style="font-size:9px;">下取車諸手続</td><td class="sample-num">-</td></tr>
+
+                  <tr>
+                    <td rowspan="4" class="v-header" style="font-size:8.5px;">税金等</td>
+                    <td style="font-size:9px;">自動車税(種別割)</td><td class="sample-num">0</td>
+                    <td rowspan="4" style="font-size:8px;">軽自動車は月割なし</td>
+                  </tr>
+                  <tr><td style="font-size:9px;">環境性能割</td><td class="sample-num">0</td></tr>
+                  <tr><td style="font-size:9px;">印紙代</td><td class="sample-num">0</td></tr>
+                  <tr><td style="font-size:9px;">自動車重量税</td><td class="sample-num">0</td></tr>
+
+                  <tr>
+                    <td rowspan="3" class="v-header" style="font-size:8.5px;">保険等</td>
+                    <td style="font-size:8.5px;">リサイクル預託金相当額 Ⓡ</td><td class="sample-num">7,500</td>
+                    <td rowspan="3" style="font-size:8px;">車検残あり</td>
+                  </tr>
+                  <tr><td style="font-size:9px;">自賠責保険料 ( ヶ月)</td><td class="sample-num">0</td></tr>
+                  <tr><td style="font-size:9px;">任意保険</td><td class="sample-num">0</td></tr>
+
+                  <tr style="background:#e6f2fc;">
+                    <th colspan="3">諸 費 用 計 (F)</th>
+                    <td class="sample-num" colspan="2" style="font-size:12px;">45,400</td>
+                  </tr>
+                </table>
+
+                <div class="stamp-box">
+                  <div class="stamp-rect">
+                    <strong>印 紙</strong>
+                    <span style="font-size:8px; margin-top:8px;">割 印</span>
+                  </div>
+                  <div style="font-size:8.5px; line-height:1.3;">
+                    1万円以上のリサイクル預託金相当額を記載した場合15号文書として貼付<br>
+                    <span class="sample-val" style="font-size:9px; color:#0284c7;">（本例は下取なし・預託金7,500円のため貼付不要）</span>
+                  </div>
+                </div>
+
+                <table class="ftable">
+                  <tr>
+                    <th style="width:155px;">内消費税合計 (A+B+C+D)</th>
+                    <td class="sample-num">34,818</td>
+                  </tr>
+                  <tr style="background:#d4e8f8;">
+                    <th style="font-size:12px;">総 合 計 (E)+(F)</th>
+                    <td class="sample-num" style="font-size:14px; color:#1e3a8a;">395,400</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- CENTER COLUMN: ZONES 7, 8, 9 -->
+            <div>
+              <!-- ZONE 7: PAYMENT CONDITIONS -->
+              <div class="zone-box role-warn" data-zone="7" onclick="selectZone(7)">
+                <span class="zone-num">7</span>
+                <span class="role-tag dealer" style="background:var(--accent-warn);">⚠️記入注意</span>
+                <table class="ftable">
+                  <tr>
+                    <td rowspan="11" class="v-header" style="width:20px;">支払条件</td>
+                    <td rowspan="7" class="v-header" style="width:18px;">頭金</td>
+                    <td colspan="2" style="font-size:9.5px;">現金（申込金含む）</td>
+                    <td class="sample-num" style="width:76px; background:#fffbeb;">395,400</td>
+                  </tr>
+                  <tr>
+                    <td rowspan="5" class="v-header" style="width:16px; font-size:9px;">下取車</td>
+                    <td style="font-size:9px;">車両価格</td>
+                    <td class="sample-num" style="background:#fef2f2;">
+                      <span class="warn-callout" style="display:block; text-align:left;">⚠️写真誤記注意<br>下取なしは空欄!</span>
+                    </td>
+                  </tr>
+                  <tr><td style="font-size:8px;">自動車税未経過相当額</td><td class="sample-num">-</td></tr>
+                  <tr><td style="font-size:8px;">自賠責未経過相当額</td><td class="sample-num">-</td></tr>
+                  <tr><td style="font-size:9px;">車両残債額</td><td class="sample-num">-</td></tr>
+                  <tr><td style="font-size:8px;">リサイクル預託金相当額</td><td class="sample-num">-</td></tr>
+                  <tr style="background:#e6f2fc;">
+                    <th colspan="2">頭 金 計</th>
+                    <td class="sample-num">395,400</td>
+                  </tr>
+                  <tr><td colspan="3">割 賦 元 金</td><td class="sample-num">0</td></tr>
+                  <tr><td colspan="3">割 賦 手 数 料</td><td class="sample-num">0</td></tr>
+                  <tr><td colspan="3">賦 払 金 合 計</td><td class="sample-num">0</td></tr>
+                  <tr style="background:#f0f7fd;"><th colspan="3">割 賦 販 売 価 格</th><td class="sample-num">-</td></tr>
+                </table>
+              </div>
+
+              <!-- ZONE 8: INSTALLMENT DETAILS -->
+              <div class="zone-box role-cond" data-zone="8" onclick="selectZone(8)" style="margin-top:4px;">
+                <span class="zone-num">8</span>
+                <span class="role-tag cond">ローン時記入</span>
+                <table class="ftable">
+                  <tr>
+                    <td rowspan="8" class="v-header" style="width:20px;">割賦払金明細</td>
+                    <td style="width:88px; font-size:9px;">お支払回数</td>
+                    <td style="font-size:8px; text-align:center;">6･10･12･18･24･30･36･42･48 回</td>
+                  </tr>
+                  <tr><td style="font-size:8.5px;">第1回目分割支払金</td><td class="sample-num">- × 回</td></tr>
+                  <tr><td style="font-size:8.5px;">第2回目以降分割支払金</td><td class="sample-num">- × 回</td></tr>
+                  <tr><td style="font-size:8.5px;">ボーナス月加算分割支払金</td><td class="sample-num">- × 回</td></tr>
+                  <tr><td colspan="2" style="font-size:8px; text-align:center; background:#f8fafc;">ローンの説明は裏面に記載されています。</td></tr>
+                  <tr>
+                    <td style="font-size:9px;">支払方法</td>
+                    <td style="font-size:8.5px;">1現金 <span class="circle-mark">2 振込</span> 3オートクレジット 4手形 5引落</td>
+                  </tr>
+                  <tr><td style="font-size:9px;">※支払回数・日</td><td style="font-size:8.5px;">回( 年 月まで) 支払日 日</td></tr>
+                  <tr><td style="font-size:9px;">金融機関・ボーナス</td><td style="font-size:8px;">銀行・信用金庫 支店 / 6･7･8月と12･1月</td></tr>
+                </table>
+              </div>
+
+              <!-- ZONE 9: TRADE-IN DETAILS -->
+              <div class="zone-box role-cond" data-zone="9" onclick="selectZone(9)" style="margin-top:4px;">
+                <span class="zone-num">9</span>
+                <span class="role-tag cond">下取時記入</span>
+                <table class="ftable">
+                  <tr>
+                    <td rowspan="13" class="v-header" style="width:20px;">下取車明細</td>
+                    <td style="width:82px; font-size:9px;">車 名</td>
+                    <td><span class="sample-val" style="font-size:10px; color:#64748b;">（下取なしのため空欄）</span></td>
+                  </tr>
+                  <tr><td style="font-size:9px;">初度登録 / 型式</td><td></td></tr>
+                  <tr><td style="font-size:9px;">登録番号</td><td></td></tr>
+                  <tr><td style="font-size:9px;">車台番号</td><td></td></tr>
+                  <tr><td style="font-size:9px;">走行キロ</td><td style="text-align:right;">km</td></tr>
+                  <tr><td style="font-size:9px;">査定日 / 満了日</td><td style="font-size:8.5px;">年 月 日 / 年 月 日</td></tr>
+                  <tr><td style="font-size:9px;">所有者 / 使用者</td><td></td></tr>
+                  <tr><td style="font-size:9px;">残債 / 支払方法</td><td></td></tr>
+                  <tr><td style="font-size:8px;">自動車税未経過相当額</td><td></td></tr>
+                  <tr><td style="font-size:8px;">自賠責未経過相当額</td><td></td></tr>
+                  <tr><td style="font-size:8px;">リサイクル預託金相当額</td><td></td></tr>
+                  <tr style="background:#f0f7fd;"><th style="font-size:9.5px;">下 取 車 価 格</th><td></td></tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: ZONES 3, 4, 10, 11, 12 -->
+            <div>
+              <!-- ZONE 3: WARRANTY & MAINTENANCE -->
+              <div class="zone-box role-dealer" data-zone="3" onclick="selectZone(3)">
+                <span class="zone-num">3</span>
+                <span class="role-tag dealer">販売店記入（要確認）</span>
+                <table class="ftable">
+                  <tr>
+                    <th style="width:44px; font-size:9px;">保証の有無</th>
+                    <td style="font-size:9px; width:155px;">
+                      1 保証つき（期間・距離）<br>
+                      <span class="circle-mark">2 保証なし</span>
+                    </td>
+                    <th style="width:46px; font-size:8.5px;">定期点検整備状況</th>
+                    <td style="font-size:8.5px;">
+                      1 定期点検整備付き<br>
+                      <span class="circle-mark">2 定期点検整備なし</span>(要整備箇所 有･<span class="circle-mark">無</span>)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th colspan="2" style="font-size:9px;">修復歴の有・無</th>
+                    <td colspan="2" style="text-align:center; font-size:10px;">有 ・ <span class="circle-mark">無</span></td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- ZONE 4: BUYER INFO & GUARANTOR -->
+              <div class="zone-box role-buyer" data-zone="4" onclick="selectZone(4)" style="margin-top:4px;">
+                <span class="zone-num">4</span>
+                <span class="role-tag buyer">購入者記入・押印</span>
+                <table class="ftable">
+                  <tr>
+                    <td rowspan="5" class="v-header" style="width:20px;">ご購入者名</td>
+                    <th style="width:45px; font-size:9px;">住 所</th>
+                    <td colspan="2">
+                      <div style="font-size:9px;">〒290-0000</div>
+                      <div class="sample-val" style="font-size:10.5px;">千葉県市原市〇〇 1-2-3</div>
+                    </td>
+                    <td rowspan="2" style="width:120px; font-size:8.5px; background:#fffbeb; vertical-align:top;">
+                      <span class="check-mark">☑</span> 適格請求書発行事業者ではありません<br>
+                      <span style="font-size:8px; color:#64748b;">TEL: 090-0000-0000</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="font-size:9px;">会社名</th>
+                    <td colspan="2" style="font-size:9px; color:#64748b;">（法人のみ）</td>
+                  </tr>
+                  <tr>
+                    <th style="font-size:9px;">フリガナ<br>氏 名</th>
+                    <td colspan="2">
+                      <div style="font-size:8.5px;">ヤマダ タロウ</div>
+                      <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="sample-val">山田 太郎</span>
+                        <span class="hanko-stamp">山田</span>
+                      </div>
+                    </td>
+                    <td style="font-size:9.5px;">
+                      <span class="sample-val" style="font-size:10px;">S61年2月11日生 (40才)</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th style="font-size:9px;">勤務先</th>
+                    <td colspan="3" style="font-size:9px; color:#64748b;">（ローン利用時などに記入）</td>
+                  </tr>
+                </table>
+
+                <table class="ftable" style="margin-top:3px;">
+                  <tr>
+                    <th style="width:52px; font-size:9px;">登録名義人</th>
+                    <td style="font-size:9px; color:#64748b;">氏名・住所（購入者と同じ場合は空欄）</td>
+                  </tr>
+                  <tr>
+                    <th style="font-size:9px;">紹 介 者</th>
+                    <td style="font-size:9px; color:#64748b;">氏名・住所・TEL</td>
+                  </tr>
+                  <tr>
+                    <th style="font-size:9px;">連帯保証人</th>
+                    <td style="font-size:9px; color:#64748b;">氏名・住所・TEL（ローンで保証人が必要な場合）</td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- ZONE 10: ACCESSORIES -->
+              <div class="zone-box role-dealer" data-zone="10" onclick="selectZone(10)" style="margin-top:4px;">
+                <span class="zone-num">10</span>
+                <span class="role-tag dealer">販売店記入</span>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px;">
+                  <table class="ftable">
+                    <tr>
+                      <td rowspan="4" class="v-header" style="width:16px; font-size:8px;">付属品明細</td>
+                      <th>品 名</th><th style="width:24px;">数</th><th style="width:45px;">金 額</th>
+                    </tr>
+                    <tr><td style="height:16px; font-size:9px; color:#64748b;">（例：ETC等）</td><td></td><td></td></tr>
+                    <tr><td style="height:16px;"></td><td></td><td></td></tr>
+                    <tr><th colspan="2">合 計 (10%)</th><td class="sample-num">0</td></tr>
+                  </table>
+                  <table class="ftable">
+                    <tr>
+                      <td rowspan="4" class="v-header" style="width:16px; font-size:8px;">特別仕様</td>
+                      <th>品 名</th><th style="width:24px;">数</th><th style="width:45px;">金 額</th>
+                    </tr>
+                    <tr><td style="height:16px;"></td><td></td><td></td></tr>
+                    <tr><td style="height:16px;"></td><td></td><td></td></tr>
+                    <tr><th colspan="2">合 計 (10%)</th><td class="sample-num">0</td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <!-- ZONES 11 & 12: RECYCLE / INSURANCE & REQUIRED DOCS -->
+              <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:4px; margin-top:4px;">
+                <!-- ZONE 11 -->
+                <div class="zone-box role-dealer" data-zone="11" onclick="selectZone(11)">
+                  <span class="zone-num">11</span>
+                  <span class="role-tag dealer">販売店記入</span>
+                  <table class="ftable">
+                    <tr>
+                      <td rowspan="6" class="v-header" style="width:16px; font-size:7.5px;">リサイクル預託金</td>
+                      <th>項 目</th><th style="width:52px;">金 額</th>
+                    </tr>
+                    <tr><td style="font-size:8.5px;">シュレッダーダスト料金</td><td class="sample-num">4,210</td></tr>
+                    <tr><td style="font-size:8.5px;">エアバッグ類料金</td><td class="sample-num">1,850</td></tr>
+                    <tr><td style="font-size:8.5px;">フロン類料金</td><td class="sample-num">1,150</td></tr>
+                    <tr><td style="font-size:8.5px;">情報管理料金</td><td class="sample-num">290</td></tr>
+                    <tr style="background:#e6f2fc;"><th>合 計 Ⓡ</th><td class="sample-num">7,500</td></tr>
+                  </table>
+                  <table class="ftable" style="margin-top:3px;">
+                    <tr>
+                      <td rowspan="3" class="v-header" style="width:16px; font-size:8px;">任意保険</td>
+                      <td style="font-size:8px;">車両・対人・対物</td><td style="width:42px; font-size:8px;">保険料</td>
+                    </tr>
+                    <tr><td style="font-size:8px;">搭乗者</td><td></td></tr>
+                    <tr><td style="font-size:8px; text-align:center;">合 計</td><td class="sample-num">0</td></tr>
+                  </table>
+                </div>
+
+                <!-- ZONE 12 -->
+                <div class="zone-box role-buyer" data-zone="12" onclick="selectZone(12)">
+                  <span class="zone-num">12</span>
+                  <span class="role-tag buyer">提出書類確認</span>
+                  <table class="ftable">
+                    <tr><th colspan="2">必 要 書 類</th></tr>
+                    <tr><td style="font-size:9px;">印鑑証明書</td><td style="width:36px; text-align:right;"><span class="sample-num">0</span> 通</td></tr>
+                    <tr><td style="font-size:9px;">住 民 票</td><td style="text-align:right;"><span class="sample-num">1</span> 通</td></tr>
+                    <tr><td style="font-size:8.5px;">下取車納税証明</td><td style="text-align:right;"><span class="sample-num">-</span> 通</td></tr>
+                    <tr><td style="font-size:8.5px;">保証人印鑑証明</td><td style="text-align:right;"><span class="sample-num">-</span> 通</td></tr>
+                    <tr><td style="font-size:8.5px;">自認書・承諾書</td><td style="text-align:right;"><span class="sample-num">-</span> 通</td></tr>
+                    <tr><td style="font-size:9px;">委 任 状</td><td style="text-align:right;"><span class="sample-num">-</span> 通</td></tr>
+                    <tr><td style="font-size:9px;">譲 渡 証 明</td><td style="text-align:right;"><span class="sample-num">-</span> 通</td></tr>
+                    <tr><td style="font-size:9px;">車 庫 証 明</td><td style="text-align:right;"><span class="sample-num">1</span> 通</td></tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Inspector Panel -->
+      <aside class="inspector-card" id="inspectorCard">
+        <div class="inspector-head">
+          <div>
+            <div class="inspector-step-label" id="inspStep">ステップ 1 / 12</div>
+            <h3 class="inspector-title" id="inspTitle">1. 売主情報・注文日・希望納期</h3>
+          </div>
+          <div class="inspector-nav">
+            <button class="nav-step-btn" onclick="prevZone()">◀ 前へ</button>
+            <button class="nav-step-btn" onclick="nextZone()">次へ ▶</button>
+          </div>
+        </div>
+        <div class="inspector-body">
+          <div id="inspContent"></div>
+          <div class="quick-jump-grid" id="quickJumpGrid"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- BACK SIDE VIEW (CONTRACT CLAUSES) -->
+  <div class="back-view" id="backView">
+    <div class="back-paper-wrap">
+      <div class="back-banner">
+        <div>
+          <h2>契 約 条 項（裏面）</h2>
+          <p>裏面に入力欄はありません。ただし、<strong>署名・押印する前に必ず確認すべき重要な約束事（約款）</strong>が書かれています。ポイントを7つに分けて解説します。</p>
+        </div>
+        <span class="legend-badge badge-warn">※署名・押印前に要チェック！</span>
+      </div>
+
+      <div class="clauses-grid">
+        <div class="clause-card">
+          <div class="clause-header">
+            <h3>① 注文の拒絶・申込金・撤回</h3>
+            <span class="clause-tag">一般約款 1〜3条</span>
+          </div>
+          <p class="clause-summary">販売店が注文を受けられない場合、注文書と申込金はそのまま返還されます。また「申込金」は売買代金の一部に充当されるもので、<strong>いわゆる「手付金」ではありません</strong>。</p>
+          <div class="clause-tip">
+            <strong>💡 ポイント：</strong> 購入者の都合で注文を撤回（キャンセル）し販売店に損害が生じた場合は、通常生じる範囲で損害賠償（キャンセル料）を支払う必要があります。
+          </div>
+        </div>
+
+        <div class="clause-card important">
+          <div class="clause-header">
+            <h3>② 契約は「いつ」成立するか？</h3>
+            <span class="clause-tag">⚠️ 重要：4条</span>
+          </div>
+          <p class="clause-summary">以下のいずれか<strong>一番早い日</strong>に売買契約が正式に成立します（ローン・割賦販売はクレジット契約書記載日）。</p>
+          <div class="clause-tip">
+            <strong>📌 成立のタイミング（早い者勝ち）：</strong><br>
+            イ・ロ・ハ：車の登録（名義変更）がされた日／OSS申請の通知日<br>
+            ニ：販売店が改造・架装・修理に着手した日<br>
+            ホ：販売店が購入者に車を引き渡した日<br>
+            ※なお表面記載のとおり、<strong>自動車はクーリング・オフ対象外</strong>です。
+          </div>
+        </div>
+
+        <div class="clause-card">
+          <div class="clause-header">
+            <h3>③ 車両の引渡し・下取車の扱い</h3>
+            <span class="clause-tag">一般約款 5〜9条</span>
+          </div>
+          <p class="clause-summary">車両は表記の引渡期限（修理等がある場合はその終了時）に引き渡されます。下取車がある場合は、納車と引き換えに販売店へ引き渡します。</p>
+          <div class="clause-tip">
+            <strong>💡 ポイント：</strong> 引き渡す前に下取車を事故などで破損させた場合、下取価格が「再査定」されて減額となる規定が書かれています。
+          </div>
+        </div>
+
+        <div class="clause-card">
+          <div class="clause-header">
+            <h3>④ 自賠責・自動車税の未経過分</h3>
+            <span class="clause-tag">一般約款 10条</span>
+          </div>
+          <p class="clause-summary">下取車に残っている自賠責保険の残り期間や、自動車税（種別割）の未経過分は、規定の計算方法（月割り等）で返還・精算されます。</p>
+          <div class="clause-tip">
+            <strong>💡 ポイント：</strong> 軽自動車には「自動車税（軽自動車税）の月割返還制度」がないため、一般的に普通車のみの精算対象となります。
+          </div>
+        </div>
+
+        <div class="clause-card important">
+          <div class="clause-header">
+            <h3>⑤ 中古車の不具合と保証</h3>
+            <span class="clause-tag">⚠️ 重要：11〜12条</span>
+          </div>
+          <p class="clause-summary">中古車の場合、プライスボードや状態表示書、整備明細書に記載された<strong>年式・走行距離等から通常生じる劣化や不具合については、原則として異議を述べられません</strong>。</p>
+          <div class="clause-tip">
+            <strong>📌 確認ポイント：</strong> 表面の「保証の有無」で<strong>「2 保証なし」</strong>に〇が付いている場合、納車後の故障修理は原則自己負担になります。保証つきなら保証書の範囲を確認しましょう。また12条には支払い遅延による解除や「反社会的勢力」排除条項が記載されています。
+          </div>
+        </div>
+
+        <div class="clause-card important">
+          <div class="clause-header">
+            <h3>⑥ 所有権移転の時期（所有権留保）</h3>
+            <span class="clause-tag">⚠️ 重要：所有権</span>
+          </div>
+          <p class="clause-summary">自動車の所有権は、<strong>購入者が売買代金などの債務を「完済したとき」に移転</strong>します。</p>
+          <div class="clause-tip">
+            <strong>💡 ポイント：</strong> 分割払い（ローン）などの場合、車検証上の名義が購入者であっても、支払いが終わるまでは法律上の所有権は販売店（または信販会社）に留保されます。完済前に勝手に車を売ったり廃車にしたりはできません。
+          </div>
+        </div>
+
+        <div class="clause-card">
+          <div class="clause-header">
+            <h3>⑦ 割賦・ローン・個人情報保護</h3>
+            <span class="clause-tag">後半約款</span>
+          </div>
+          <p class="clause-summary">ローン利用時は速やかに金融機関等の借入手続を行うこと、また手数料に公正証書や抵当権抹消費用は含まれないこと、個人情報を点検案内・登録・古物台帳記録に利用することが書かれています。</p>
+          <div class="clause-tip">
+            <strong>💡 ポイント：</strong> 本人確認のために運転免許証等を提示し、古物営業法に基づく台帳へ記録されることへの同意も含まれます。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const zonesData = {
+    1: {
+      title: "1. 売主情報・注文日・希望納期",
+      roleText: "販売店が記入（購入者は日付と記載内容を確認）",
+      roleClass: "badge-dealer",
+      howTo: [
+        "<strong>（新・中）</strong>：新車なら「新」、中古車なら「中」に〇を付けます。",
+        "<strong>売主欄</strong>：販売店の社名・住所・代表者名が印字されており、担当者が認印を押します。",
+        "<strong>注文日・希望納期</strong>：契約する日付と、納車希望日を記入します。"
+      ],
+      sample: "（新・中）の「中」に〇 ／ 注文日：令和8年12月7日 ／ 希望納期：令和8年12月20日",
+      warn: "右上の青枠に書かれている通り、<strong>現金販売の場合はこの「お客様控」がそのまま契約書</strong>になり、自動車にはクーリング・オフの適用がないため、日付と納期の合意内容をよく確認してください。"
+    },
+    2: {
+      title: "2. 車両明細",
+      roleText: "販売店が車検証を見ながら記入",
+      roleClass: "badge-dealer",
+      howTo: [
+        "<strong>車名・登録番号・車台番号</strong>：契約する車そのものを特定するため、車検証どおり正確に記入します。",
+        "<strong>初度登録・年式・型式</strong>：初めてナンバー登録された年月などを記入します。",
+        "<strong>定期点検記録簿</strong>：過去の点検記録簿（メンテナンスノート）が付いている場合は「有」、なければ「無」に〇を付けます。",
+        "<strong>走行キロ・色・車検有効期限</strong>：現在のメーター距離とボディカラー、車検がいつまで残っているかを記入します。"
+      ],
+      sample: "車名：スズキ キャリイ ／ 初度登録：令和3年2月 ／ 記録簿：有 ／ 車台番号：DA16T-123456 ／ 走行キロ：45,000km ／ 色：白",
+      warn: null
+    },
+    3: {
+      title: "3. 保証の有無・修復歴・整備状況",
+      roleText: "販売店が記入（購入者は必ず納得の上で確認）",
+      roleClass: "badge-dealer",
+      howTo: [
+        "<strong>保証の有無</strong>：納車後の無料修理保証があるなら「1 保証つき（期間・距離）」、現状渡しなら「2 保証なし」に〇を付けます。",
+        "<strong>修復歴の有・無</strong>：車の骨格部分（フレーム等）の修復・交換歴の有無に〇を付けます。",
+        "<strong>定期点検整備実施状況</strong>：納車前に法定点検整備を行うかどうか（「1 整備付き」か「2 整備なし」）に〇を付けます。"
+      ],
+      sample: "保証の有無：② 保証なし ／ 修復歴の有無：無 ／ 定期点検整備実施状況：② 定期点検整備なし（要整備箇所 無）",
+      warn: "中古車トラブルで最も多いのがここです。「保証なし」「整備なし」の場合、納車直後に故障しても原則として自己負担となるため、口頭説明と一致しているか必ず確認してください。"
+    },
+    4: {
+      title: "4. ご購入者名・インボイス欄・名義人",
+      roleText: "購入者が自署・記入・押印",
+      roleClass: "badge-buyer",
+      howTo: [
+        "<strong>住所・氏名・押印</strong>：購入者の住民票（または印鑑証明）どおりの住所・フリガナ・氏名を記入し、押印欄に印鑑を押します（法人の場合は会社名も記入）。",
+        "<strong>適格請求書発行事業者ではありません ☑</strong>：インボイス制度対応欄です。下取車がある場合などで、購入者が個人や免税事業者のときにチェックを入れます。",
+        "<strong>登録名義人・紹介者・連帯保証人</strong>：購入者と車検証上の所有者が異なる場合や、ローンで連帯保証人が必要な場合のみ記入します。"
+      ],
+      sample: "住所：千葉県市原市〇〇 1-2-3 ／ 氏名：山田 太郎 ㊞ ／ S61年2月11日生 ／ ☑ 適格請求書発行事業者ではありません",
+      warn: null
+    },
+    5: {
+      title: "5. 現金販売価格",
+      roleText: "販売店が記入（内訳と税額を確認）",
+      roleClass: "badge-dealer",
+      howTo: [
+        "<strong>車両本体価格</strong>：車両そのものの税込価格と、税率（10%）を記入します。",
+        "<strong>車両店頭引渡価格</strong>：値引き等があれば反映後の本体価格を書きます。",
+        "<strong>付属品及び特別仕様</strong>：右側（10番）で選んだオプション類の合計額を転記します。",
+        "<strong>合計（E）と内消費税</strong>：車両価格＋付属品の合計額を（E）に、その中に含まれる消費税額をA・B・C欄に書きます。"
+      ],
+      sample: "車両本体価格(10%)：350,000円 ／ 付属品：0円 ／ 合計(E)：350,000円（内消費税A：31,818円）",
+      warn: null
+    },
+    6: {
+      title: "6. 別途支払諸費用・印紙・総合計",
+      roleText: "販売店が記入（見積書と一致するか確認）",
+      roleClass: "badge-dealer",
+      howTo: [
+        "<strong>販売諸費用（課税）</strong>：登録代行料や車庫証明代行料など、販売店の手数料（消費税10%対象）を書きます。",
+        "<strong>非課税・税金・保険</strong>：陸運局や警察署へ納める印紙代・証紙代、自動車税、重量税、自賠責保険料、リサイクル預託金などを書きます。",
+        "<strong>諸費用計（F）と総合計（E）+（F）</strong>：諸費用の合計を（F）に書き、車両価格（E）と足した「支払総額」を一番下の総合計に書きます。",
+        "<strong>印紙</strong>：左下の注記の条件（1万円以上のリサイクル預託金相当額記載など）に該当する課税文書となる場合のみ収入印紙を貼って割印します。"
+      ],
+      sample: "課税諸費用小計：33,000円（消費税D：3,000円） ／ 法定費用・リサイクル等：12,400円 ／ 諸費用計(F)：45,400円 ／ 総合計：395,400円",
+      warn: null
+    },
+    7: {
+      title: "7. 支払条件（頭金・現金・割賦元金）",
+      roleText: "販売店が記入（⚠️添付写真の注意点あり）",
+      roleClass: "badge-warn",
+      howTo: [
+        "<strong>現金（申込金含む）</strong>：現金や銀行振込で支払う金額を書きます（現金一括購入なら総合計額と同じ金額）。",
+        "<strong>下取車（車両価格・税・残債等）</strong>：下取に出す車がある場合のみ、下取査定額を頭金に充当するために記入します。",
+        "<strong>頭金計</strong>：現金＋下取車相殺額の合計を書きます。",
+        "<strong>割賦元金〜割賦販売価格</strong>：ローンを組む場合のみ、頭金を引いた借入元金や分割手数料を記入します。"
+      ],
+      sample: "現金（申込金含む）：395,400円 ／ 頭金計：395,400円 ／ 下取車欄・割賦欄：空欄（または0）",
+      warn: "<strong>⚠️ 添付写真の記載ミスに注意！</strong><br>お送りいただいた写真では、「下取車 ＞ 車両価格」の行に <code>350,000</code> と書かれています。しかし下取車がない場合は、ここは空欄にし、一番上の<strong>「現金（申込金含む）」と「頭金計」</strong>に購入金額を書くのが正しい記入方法です。"
+    },
+    8: {
+      title: "8. 割賦払金明細",
+      roleText: "ローン・分割払い利用時のみ記入",
+      roleClass: "badge-cond",
+      howTo: [
+        "<strong>お支払回数・分割支払金</strong>：6〜48回などの該当回数に〇を付け、初回・2回目以降・ボーナス加算額を記入します。",
+        "<strong>支払方法</strong>：<code>1 現金 / 2 振込 / 3 オートクレジット / 4 手形 / 5 引落</code> から選び、番号に〇を付けます（現金一括でも支払方法の〇は必要です）。",
+        "<strong>金融機関・ボーナス月</strong>：口座引落する銀行・信用金庫やボーナス返済月を記入します。"
+      ],
+      sample: "現金一括（振込）の例：支払方法「2 振込」に〇、割賦の回数や金額欄は空欄",
+      warn: null
+    },
+    9: {
+      title: "9. 下取車明細",
+      roleText: "下取車がある場合のみ販売店が記入",
+      roleClass: "badge-cond",
+      howTo: [
+        "購入する車と引き換えに、今まで乗っていた車を販売店に売る（下取りに出す）場合のみ記入します。",
+        "下取車の車名・登録番号・車台番号・走行距離・査定日・車検満了日・所有者のほか、ローンの残債がある場合は残債額も記載します。",
+        "一番下の「下取車価格」が、7番の頭金欄（下取車相殺）と連動します。"
+      ],
+      sample: "下取車がない場合はすべて空欄（または斜線）にします。",
+      warn: null
+    },
+    10: {
+      title: "10. 付属品・特別仕様明細",
+      roleText: "オプション追加がある場合のみ販売店が記入",
+      roleClass: "badge-dealer",
+      howTo: [
+        "カーナビ、ETC、ドライブレコーダー、フロアマット、コーティングなどの追加品目（品名・数量・金額）を記入します。",
+        "この合計額（10%税込）を、左側（5番）の「付属品及び特別仕様」に転記します。"
+      ],
+      sample: "付属品なしの例：合計 0円（もしETCを付ける場合は「ETC車載器 / 1 / 16,500」のように記入）",
+      warn: null
+    },
+    11: {
+      title: "11. リサイクル預託金明細・任意保険",
+      roleText: "販売店がリサイクル券等をもとに記入",
+      roleClass: "badge-dealer",
+      howTo: [
+        "<strong>リサイクル預託金明細</strong>：車両ごとの「リサイクル券」に記載されている4項目（シュレッダーダスト・エアバッグ類・フロン類・情報管理料金）の金額を記入し、合計Ⓡを出します。",
+        "<strong>任意保険</strong>：販売店が代理店として自賠責とは別の自動車保険（対人・対物・車両など）を同時契約する場合のみ記入します。"
+      ],
+      sample: "シュレッダーダスト：4,210 ／ エアバッグ：1,850 ／ フロン：1,150 ／ 情報管理：290 ／ 合計Ⓡ：7,500円",
+      warn: null
+    },
+    12: {
+      title: "12. 必要書類",
+      roleText: "購入者が準備する書類の確認欄",
+      roleClass: "badge-buyer",
+      howTo: [
+        "名義変更や登録のために、購入者から販売店へ提出する書類の必要通数（<code>1</code> 通など）を記入します。",
+        "<strong>普通車の場合</strong>：印鑑証明書・委任状・（下取車があれば譲渡証明書）・車庫証明書などが基本です。",
+        "<strong>軽自動車の場合</strong>：印鑑証明書ではなく「住民票（コピー可の場合あり）」と「申請依頼書」を使います。車庫証明（届出）は地域によって不要な場合もあります。"
+      ],
+      sample: "軽トラックの例：住民票 1通 ／ 車庫証明 1通（市原市など対象地域の場合）",
+      warn: "添付写真では軽自動車（DA16T）と思われる車両に対し、印鑑証明や譲渡証明の行にも「1」と書かれていました。普通車と軽自動車で必要書類が異なるため、実際に何を用意すべきか販売店に確認しておくとスムーズです。"
+    }
+  };
+
+  let currentZone = 1;
+  let showSamples = true;
+  let showRoles = false;
+
+  const shortNames = {
+    1: "1.売主・日",
+    2: "2.車両明細",
+    3: "3.保証整備",
+    4: "4.購入者",
+    5: "5.車両価格",
+    6: "6.諸費用計",
+    7: "7.支払条件",
+    8: "8.割賦明細",
+    9: "9.下取明細",
+    10: "10.付属品",
+    11: "11.リサイク",
+    12: "12.必要書類"
+  };
+
+  function initQuickJump() {
+    const grid = document.getElementById("quickJumpGrid");
+    grid.innerHTML = "";
+    for (let i = 1; i <= 12; i++) {
+      const btn = document.createElement("button");
+      btn.className = "jump-btn" + (i === currentZone ? " active" : "");
+      btn.textContent = shortNames[i];
+      btn.onclick = () => selectZone(i);
+      grid.appendChild(btn);
+    }
+  }
+
+  function selectZone(zoneId) {
+    currentZone = zoneId;
+    const data = zonesData[zoneId];
+
+    // Highlight form boxes
+    document.querySelectorAll(".zone-box").forEach(el => {
+      if (parseInt(el.getAttribute("data-zone"), 10) === zoneId) {
+        el.classList.add("is-selected");
+      } else {
+        el.classList.remove("is-selected");
+      }
+    });
+
+    // Update Inspector Header
+    document.getElementById("inspStep").textContent = `ステップ ${zoneId} / 12`;
+    document.getElementById("inspTitle").textContent = data.title;
+
+    // Build Inspector Content
+    let html = `<span class="role-pill ${data.roleClass}">${data.roleText}</span>`;
+
+    html += `<div class="inspector-section">
+      <h4>記入・確認の方法</h4>
+      <ul>${data.howTo.map(item => `<li>${item}</li>`).join("")}</ul>
+    </div>`;
+
+    html += `<div class="inspector-section">
+      <h4>入力例（モデルケース）</h4>
+      <div class="sample-box-panel">${data.sample}</div>
+    </div>`;
+
+    if (data.warn) {
+      html += `<div class="inspector-section">
+        <div class="warn-box-panel">${data.warn}</div>
+      </div>`;
+    }
+
+    document.getElementById("inspContent").innerHTML = html;
+
+    // Update jump buttons
+    const jumpBtns = document.querySelectorAll(".jump-btn");
+    jumpBtns.forEach((btn, idx) => {
+      btn.classList.toggle("active", idx + 1 === zoneId);
+    });
+
+    // Smooth scroll target into view if needed on horizontal scroll
+    const targetEl = document.querySelector(`.zone-box[data-zone="${zoneId}"]`);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    }
+  }
+
+  function prevZone() {
+    const nextId = currentZone <= 1 ? 12 : currentZone - 1;
+    selectZone(nextId);
+  }
+
+  function nextZone() {
+    const nextId = currentZone >= 12 ? 1 : currentZone + 1;
+    selectZone(nextId);
+  }
+
+  function switchSide(side) {
+    const frontView = document.getElementById("frontView");
+    const backView = document.getElementById("backView");
+    const tabFront = document.getElementById("tabFront");
+    const tabBack = document.getElementById("tabBack");
+    const btnSamples = document.getElementById("btnToggleSamples");
+    const btnRoles = document.getElementById("btnToggleRoles");
+    const legendStrip = document.getElementById("legendStrip");
+
+    if (side === "front") {
+      frontView.classList.remove("hidden");
+      backView.classList.remove("active");
+      tabFront.classList.add("active");
+      tabBack.classList.remove("active");
+      btnSamples.style.display = "inline-flex";
+      btnRoles.style.display = "inline-flex";
+      legendStrip.style.display = "flex";
+    } else {
+      frontView.classList.add("hidden");
+      backView.classList.add("active");
+      tabFront.classList.remove("active");
+      tabBack.classList.add("active");
+      btnSamples.style.display = "none";
+      btnRoles.style.display = "none";
+      legendStrip.style.display = "none";
+    }
+  }
+
+  function toggleSamples() {
+    showSamples = !showSamples;
+    const form = document.getElementById("paperForm");
+    const btn = document.getElementById("btnToggleSamples");
+    form.classList.toggle("hide-samples", !showSamples);
+    btn.innerHTML = showSamples ? "<span>👁️ 記入例：表示中</span>" : "<span>👁️ 記入例：薄く表示</span>";
+  }
+
+  function toggleRoles() {
+    showRoles = !showRoles;
+    const form = document.getElementById("paperForm");
+    const btn = document.getElementById("btnToggleRoles");
+    form.classList.toggle("show-roles", showRoles);
+    btn.classList.toggle("active-role", showRoles);
+    btn.innerHTML = showRoles ? "<span>🎨 担当色分け：ON</span>" : "<span>🎨 担当色分け：OFF</span>";
+  }
+
+  // Initialize on load
+  initQuickJump();
+  selectZone(7); // Start on Zone 7 or 1? Let's start on 1 for logical walkthrough, or highlight 7? Starting on 1 is cleanest!
+  selectZone(1);
+</script>
+</body>
+</html>
